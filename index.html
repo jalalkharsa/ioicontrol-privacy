@@ -42,12 +42,14 @@
 
 <h2>Data we use</h2>
 <ul>
-  <li><b>Bluetooth:</b> to find your gate device and control the gate when you are near. Over Bluetooth, nothing leaves your phone. (On Android 11 and older, Android asks for the location permission to scan for Bluetooth; we do not use your location.)</li>
+  <li><b>Bluetooth:</b> to find your gate device and control the gate when you are near. Bluetooth messages go directly between your phone and your gate device, not through our server. (On Android 11 and older, the app asks for the location permission, because Android needs it to find the gate over Bluetooth. The app does not read your location.)</li>
+  <li><b>Connection status (internet):</b> while the app is open, it keeps a connection to our server for each gate device, to show whether the device can be reached and the state of its gate, also when you are near it. On the owner's phone it does not do this for a device with internet mode off. The app closes these connections when it goes to the background. The gate device tells our server when it connects and which software version it runs. The server keeps whether it is connected now, its version and the time of its last login. Logins are also in the technical log (30 days).</li>
   <li><b>Wi-Fi list (owner only):</b> when you open it, your gate device searches for Wi-Fi networks near it and sends their names and signal strength to your phone over Bluetooth. The app does not store this list and does not send it to us.</li>
   <li><b>Camera:</b> only to scan QR codes to add a gate device or a key. No picture is captured or stored.</li>
-  <li><b>Gate device identifier:</b> only on the internet, to give your phone its login.</li>
+  <li><b>Number of keys (owner only):</b> the app tells our server how many keys are in use and reads your plan, also when internet mode is off. The server keeps the last number and its time until the gate device's record is deleted.</li>
+  <li><b>Gate device identifier:</b> only on the internet, to give your phone its login, read your plan and, with Premium, the activity list.</li>
   <li><b>Commands:</b> over the internet, signed commands pass through our server. They are not stored, and the server cannot open your gate.</li>
-  <li><b>Premium only:</b> open and close events (time, an anonymous key tag, no names), kept 7 days.</li>
+  <li><b>Premium only:</b> open and close events (time, an anonymous key tag, no names), kept 7 days. Opening and closing by Bluetooth is recorded too, with the way used (Bluetooth or internet).</li>
   <li><b>Technical log:</b> time, request type, result, gate device identifier. No IP address or names. Deleted after 30 days.</li>
 </ul>
 <p>Keys and secrets stay on your phone, in protected storage. The app contacts only our servers.</p>
@@ -70,12 +72,14 @@
 
 <h2>البيانات التي نستخدمها</h2>
 <ul>
-  <li><b>البلوتوث:</b> للعثور على جهاز البوابة والتحكم في البوابة عند وجودك بالقرب منها. عند استخدام البلوتوث لا يغادر أي شيء هاتفك. (في أندرويد 11 وما قبله يطلب النظام أيضاً إذن الموقع للبحث عبر البلوتوث؛ نحن لا نستخدم موقعك.)</li>
+  <li><b>البلوتوث:</b> للعثور على جهاز البوابة والتحكم في البوابة عند وجودك بالقرب منها. تنتقل رسائل البلوتوث مباشرة بين هاتفك وجهاز البوابة، دون المرور بالخادم لدينا. (في أندرويد 11 وما قبله يطلب التطبيق إذن الموقع، لأن أندرويد يشترطه للعثور على البوابة عبر البلوتوث. التطبيق لا يقرأ موقعك.)</li>
+  <li><b>حالة الاتصال (عبر الإنترنت):</b> أثناء فتح التطبيق، يبقي اتصالاً بالخادم لدينا لكل جهاز بوابة، ليعرض ما إذا كان الوصول إلى الجهاز ممكناً وحالة بوابته، حتى وأنت بالقرب منه. ولا يفعل ذلك على هاتف المالك لجهاز وضعية الإنترنت فيه غير مُشغَّلة. يُغلق التطبيق هذه الاتصالات عند انتقاله إلى الخلفية. يُبلغ جهاز البوابة الخادم لدينا عند اتصاله وبإصدار برنامجه. يحتفظ الخادم بحالة اتصاله الحالية وإصداره ووقت آخر دخول له. وتُسجَّل عمليات الدخول أيضاً في السجل الفني (30 يوماً).</li>
   <li><b>قائمة شبكات واي فاي (للمالك فقط):</b> عند فتحها يبحث جهاز البوابة عن شبكات واي فاي القريبة منه، ويرسل أسماءها وقوة إشارتها إلى هاتفك عبر البلوتوث. لا يخزّن التطبيق هذه القائمة ولا يرسلها إلينا.</li>
   <li><b>الكاميرا:</b> فقط لمسح رموز QR لإضافة جهاز بوابة أو مفتاح. لا تُلتقط أي صورة ولا تُخزَّن.</li>
-  <li><b>معرّف جهاز البوابة:</b> عند استخدام الإنترنت فقط، لمنح هاتفك بيانات الدخول الخاصة بجهاز البوابة.</li>
+  <li><b>عدد المفاتيح (للمالك فقط):</b> يُبلغ التطبيق الخادم لدينا بعدد المفاتيح المستخدمة ويقرأ باقتك، حتى عندما تكون وضعية الإنترنت غير مُشغَّلة. يحتفظ الخادم بآخر عدد ووقت وصوله إلى أن يُحذف سجل جهاز البوابة.</li>
+  <li><b>معرّف جهاز البوابة:</b> عند استخدام الإنترنت فقط، لمنح هاتفك بيانات الدخول الخاصة بجهاز البوابة، ولقراءة باقتك، ومع الباقة المميزة سجل العمليات.</li>
   <li><b>الأوامر:</b> عند التحكم في البوابة عبر الإنترنت تمر أوامر موقّعة وردودها عبر الخادم لدينا. لا تُخزَّن، ولا يستطيع الخادم فتح بوابتك.</li>
-  <li><b>أجهزة البوابة ذات الباقة المميزة فقط:</b> أحداث الفتح والإغلاق (الوقت، ورمز مجهول للمفتاح، بلا أسماء)، وتُحفظ 7 أيام.</li>
+  <li><b>أجهزة البوابة ذات الباقة المميزة فقط:</b> أحداث الفتح والإغلاق (الوقت، ورمز مجهول للمفتاح، بلا أسماء)، وتُحفظ 7 أيام. ويُسجَّل أيضاً الفتح والإغلاق عبر البلوتوث، مع الطريقة المستخدمة (البلوتوث أو الإنترنت).</li>
   <li><b>سجل فني:</b> الوقت ونوع الطلب والنتيجة ومعرّف جهاز البوابة. بلا عنوان IP وبلا أسماء. يُحذف بعد 30 يوماً.</li>
 </ul>
 <p>تبقى المفاتيح والأسرار على هاتفك في تخزينه المحمي. استخدام الإنترنت يتصل فقط بخوادمنا.</p>
